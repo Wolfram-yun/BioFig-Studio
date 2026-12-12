@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100pt" height="100pt" viewBox="0 0 100 100">
+  <g id="cell_vector">
+    <circle cx="50" cy="50" r="35" fill="#CBD8F6" stroke="#4B6399" stroke-width="1.65"/>
+    <circle cx="48.0" cy="51.0" r="23.0" fill="#89A3DC" stroke="#394E7D" stroke-width="1.65"/>
+  </g>
+</svg>

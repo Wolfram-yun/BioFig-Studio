@@ -1,0 +1,14 @@
+{
+  "schema": "biofig_handoff_reply_v1",
+  "updated_at": "2026-12-13T00:01:00Z",
+  "replies": [
+    {
+      "uid": "pin_demo_01",
+      "status": "done",
+      "reason": "Calibrated arr_plasticity to 0.95 pt dashed slate (#64748B) to distinguish proposed plasticity from solid established pathways.",
+      "changed": [
+        "arr_plasticity"
+      ]
+    }
+  ]
+}

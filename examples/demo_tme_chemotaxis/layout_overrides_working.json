@@ -1,0 +1,24 @@
+{
+  "schema_version": "biofig_overrides_v2",
+  "fig_id": "demo_tme_chemotaxis",
+  "annotations": [
+    {
+      "id": 1,
+      "uid": "pin_demo_01",
+      "x": 225.0,
+      "y": 106.0,
+      "target": "mac_m1_01",
+      "note": "Keep M1 macrophage dashed plasticity arrow subtle so established vs proposed evidence stays clear.",
+      "resolved": false
+    },
+    {
+      "id": 2,
+      "uid": "pin_demo_02",
+      "x": 456.0,
+      "y": 152.0,
+      "target": "tum_apo_01",
+      "note": "Try dragging this cell or dropping a new cell from the left Library drawer, then click Live QA!",
+      "resolved": false
+    }
+  ]
+}

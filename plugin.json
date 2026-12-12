@@ -1,0 +1,9 @@
+{
+  "name": "BioFig-Studio",
+  "displayName": "BioFig Studio — Biomedical Vector Figure Workbench & Agent Handoff",
+  "description": "Zero-port native desktop + standalone offline HTML workbench for Illustrator-safe scientific mechanism figures, tight_body cell scaling, live scientific QA, and Human-in-the-Loop .biofig/handoff.json AI agent collaboration.",
+  "suggestedPrompts": [
+    "Use fig-svg-assemble to design and assemble a 7-layer mechanism figure with tight_body scaling",
+    "Read the BioFig Studio .biofig/handoff.json annotations for this figure and apply requested edits"
+  ]
+}

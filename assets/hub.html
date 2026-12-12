@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioFig Studio — 机制图排版工作台总台</title>
+<style>
+__HUB_CSS__
+</style>
+</head>
+<body>
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+  <symbol id="ic-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.6"/><path d="M20 4v7h-7"/></symbol>
+  <symbol id="ic-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+  <symbol id="ic-export" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+  <symbol id="ic-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="ic-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="ic-swap" viewBox="0 0 24 24"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+</svg>
+<div class="studio-shell">
+  <!-- Left Navigation Rail -->
+  <aside class="nav-rail">
+    <div class="brand-box">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="biofigTileBg" x1="128" y1="12" x2="128" y2="244" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#242429"/>
+              <stop offset="100%" stop-color="#141417"/>
+            </linearGradient>
+            <linearGradient id="biofigTileRim" x1="128" y1="12" x2="128" y2="244" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.22)"/>
+              <stop offset="100%" stop-color="rgba(255,255,255,0.06)"/>
+            </linearGradient>
+          </defs>
+          <rect x="12" y="12" width="232" height="232" rx="54" fill="url(#biofigTileBg)" stroke="url(#biofigTileRim)" stroke-width="2.5"/>
+          <path d="M 44 74 L 44 44 L 74 44" stroke="rgba(107,147,214,0.85)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 212 182 L 212 212 L 182 212" stroke="rgba(107,147,214,0.85)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 199.20 130.00 C 200.61 133.67, 200.93 138.10, 199.79 141.69 C 198.64 145.28, 195.55 148.88, 192.32 151.55 C 189.08 154.22, 184.22 156.06, 180.35 157.69 C 176.49 159.32, 172.21 159.98, 169.12 161.33 C 166.02 162.67, 163.70 163.74, 161.79 165.79 C 159.89 167.84, 159.07 170.59, 157.70 173.63 C 156.32 176.66, 155.40 180.79, 153.52 184.02 C 151.65 187.24, 149.30 190.94, 146.46 192.97 C 143.62 195.00, 139.89 196.27, 136.48 196.18 C 133.07 196.09, 129.19 194.35, 126.00 192.43 C 122.81 190.52, 119.94 187.09, 117.34 184.69 C 114.74 182.30, 112.84 179.51, 110.39 178.05 C 107.93 176.59, 105.76 176.01, 102.59 175.94 C 99.43 175.87, 95.65 177.13, 91.39 177.63 C 87.14 178.13, 81.72 179.30, 77.05 178.95 C 72.37 178.60, 66.96 177.68, 63.34 175.53 C 59.71 173.37, 56.59 169.80, 55.29 166.03 C 53.99 162.26, 54.38 157.22, 55.53 152.90 C 56.69 148.57, 59.79 143.92, 62.23 140.10 C 64.67 136.28, 68.14 133.04, 70.19 130.00 C 72.24 126.96, 73.89 124.66, 74.53 121.85 C 75.18 119.04, 74.52 116.37, 74.06 113.12 C 73.60 109.88, 72.07 106.06, 71.80 102.38 C 71.52 98.70, 71.27 94.36, 72.40 91.06 C 73.53 87.76, 75.77 84.52, 78.58 82.58 C 81.38 80.64, 85.53 79.73, 89.25 79.42 C 92.97 79.11, 97.34 80.21, 100.88 80.71 C 104.43 81.21, 107.67 82.48, 110.54 82.42 C 113.42 82.36, 115.56 81.84, 118.14 80.34 C 120.71 78.85, 122.97 76.00, 126.00 73.44 C 129.03 70.88, 132.53 67.16, 136.30 65.00 C 140.06 62.83, 144.67 60.69, 148.60 60.45 C 152.53 60.20, 156.82 61.31, 159.87 63.52 C 162.92 65.73, 165.35 69.83, 166.90 73.71 C 168.45 77.59, 168.72 82.72, 169.19 86.81 C 169.67 90.89, 169.14 94.99, 169.77 98.20 C 170.39 101.41, 171.10 103.75, 172.95 106.08 C 174.79 108.41, 177.78 109.92, 180.85 112.18 C 183.92 114.44, 188.28 116.68, 191.34 119.65 C 194.40 122.62, 197.79 126.33, 199.20 130.00 Z" fill="#FFFFFF"/>
+          <path d="M 111 102 C 94 102, 86 117, 89 134 C 92 154, 110 165, 128 160 C 143 156, 152 143, 148 132 C 145 124, 136 125, 130 128 C 122 132, 116 127, 117 119 C 118 109, 118 102, 111 102 Z" fill="#3B63A8"/>
+          <rect x="186" y="44" width="24" height="24" rx="5" fill="#6B93D6"/>
+          <rect x="194" y="52" width="8" height="8" rx="1.5" fill="#FFFFFF"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">BioFig Studio</div>
+        <div class="brand-sub">v2.2 · 科研机制图工作台</div>
+      </div>
+    </div>
+
+    <nav class="nav-list">
+      <button id="navProjects" class="nav-item active" type="button">
+        <span>项目卡片库</span>
+        <span id="cntProjects" class="nav-pill">0</span>
+      </button>
+      <button id="navGallery" class="nav-item" type="button">
+        <span>细胞母版图鉴</span>
+        <span id="cntCells" class="nav-pill">0</span>
+      </button>
+    </nav>
+
+    <div class="rail-section">
+      <div class="rail-section-head">
+        <span>扫描工作区</span>
+        <button id="btnAddScanRoot" class="btn icon-xs" type="button" aria-label="添加扫描目录" data-tip="添加新的项目扫描目录">
+          <svg class="ic sm"><use href="#ic-plus"></use></svg>
+        </button>
+      </div>
+      <div id="rootsList" class="roots-list"></div>
+    </div>
+
+    <div class="rail-footer">
+      <div class="rail-footer-row">
+        <button id="btnThemeToggle" class="btn sm tip-top" style="flex:1;" type="button" data-tip="切换深色 / 浅色界面主题">
+          <svg class="ic sm"><use href="#ic-theme"></use></svg>
+          <span>浅色主题</span>
+        </button>
+        <button id="btnHubLangToggle" class="btn sm tip-top" style="min-width:42px; font-weight:600;" type="button" data-tip="Switch UI language (EN / 中文)">EN</button>
+        <button id="btnOpenMasterDir" class="btn icon-sm tip-top" type="button" aria-label="打开母版目录" data-tip="在资源管理器中打开细胞母版文件夹">
+          <svg class="ic sm"><use href="#ic-folder"></use></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace Area -->
+  <main class="main-pane">
+    <!-- View 1: Projects Hub -->
+    <section id="viewProjects" class="view-panel active">
+      <header class="view-header">
+        <div class="view-title-wrap">
+          <h1>机制图项目</h1>
+          <p>点击任意画作进入交互工作台，支持 Ctrl+S 即时保存与双端同步</p>
+        </div>
+        <div class="header-actions">
+          <div class="search-wrap">
+            <svg class="ic search-ic" aria-hidden="true"><use href="#ic-search"></use></svg>
+            <input id="inpProjSearch" class="search-box" type="text" placeholder="搜索项目名、面板或路径...">
+          </div>
+          <button id="btnOpenAnySvg" class="btn primary" type="button" data-tip="选择本地任意 SVG 文件进入交互微调与批注模式">
+            <svg class="ic sm"><use href="#ic-plus"></use></svg>
+            <span>打开任意 SVG（批注模式）</span>
+          </button>
+          <button id="btnNewCanvas" class="btn" type="button" style="display:none;">+ 新建空白画布</button>
+          <button id="btnRefreshHub" class="btn icon-only tip-right" type="button" aria-label="刷新项目列表" data-tip="重新扫描工作区项目">
+            <svg class="ic"><use href="#ic-refresh"></use></svg>
+          </button>
+        </div>
+      </header>
+      <div class="view-scroll">
+        <div id="projectGrid" class="project-grid"></div>
+      </div>
+    </section>
+
+    <!-- View 2: Cell Master Library Gallery -->
+    <section id="viewGallery" class="view-panel">
+      <header class="view-header">
+        <div class="view-title-wrap">
+          <h1>细胞母版矢量图鉴</h1>
+          <p id="masterDirDesc">已载入统一风格（1.65 pt 均宽描边 + CB_Pastel2_Set2 色板）标准细胞母版</p>
+        </div>
+        <div class="header-actions">
+          <div class="search-wrap">
+            <svg class="ic search-ic" aria-hidden="true"><use href="#ic-search"></use></svg>
+            <input id="inpCellSearch" class="search-box" type="text" placeholder="搜索中文名或英文 stem (如 mac / tumour)...">
+          </div>
+          <button id="btnChangeMasterDir" class="btn icon-only tip-right" type="button" aria-label="更换母版目录" data-tip="更换细胞母版 SVG 目录">
+            <svg class="ic"><use href="#ic-swap"></use></svg>
+          </button>
+          <button id="btnOpenMasterDirTop" class="btn icon-only tip-right" type="button" aria-label="打开母版文件夹" data-tip="在资源管理器中打开细胞母版文件夹">
+            <svg class="ic"><use href="#ic-folder"></use></svg>
+          </button>
+        </div>
+      </header>
+      <div class="view-scroll">
+        <div class="filter-bar">
+          <div id="galleryCatChips" class="cat-chips"></div>
+          <span id="galleryCountHint" style="font-size:11.5px; color:var(--text-muted);"></span>
+        </div>
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Modal: Create Blank Canvas -->
+<div id="modalNewCanvas" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-head">
+      <span>新建空白机制图画布（标准 7 图层 SVG）</span>
+      <button id="btnCloseNewModal" class="btn xs" type="button">关闭</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label>图面板名称 / 标题</label>
+        <input id="inpCanvasTitle" type="text" value="Fig1_PanelB_draft" placeholder="例如 Fig1_PanelB 或 Fig2_Mechanism">
+      </div>
+      <div class="form-row">
+        <label>期刊尺寸预设（点 pt）</label>
+        <div class="preset-grid">
+          <button class="btn sm" type="button" data-preset="600,320">宽幅机制图 (600×320)</button>
+          <button class="btn sm" type="button" data-preset="510,320">Nature 双栏 (510×320)</button>
+          <button class="btn sm" type="button" data-preset="250,240">Nature 单栏 (250×240)</button>
+          <button class="btn sm" type="button" data-preset="420,300">标准面板 (420×300)</button>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="form-row">
+          <label>画布宽度 (pt)</label>
+          <input id="inpCanvasW" type="number" min="120" max="2000" value="600">
+        </div>
+        <div class="form-row">
+          <label>画布高度 (pt)</label>
+          <input id="inpCanvasH" type="number" min="100" max="2000" value="320">
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button id="btnCancelNewModal" class="btn" type="button">取消</button>
+      <button id="btnConfirmNewCanvas" class="btn primary" type="button">选择保存位置并进入工作台</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script id="hubBootstrap" type="application/json">__HUB_BOOTSTRAP__</script>
+<script>
+__HUB_JS__
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Core native desktop workbench (Windows WebView2 / optional macOS Cocoa / Linux GTK)
+pywebview>=5.0.0
+Pillow>=10.0.0
