@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+import datetime
+import hashlib
 import html
 import json
 import os
@@ -392,6 +394,14 @@ def lint_svg(
     }
 
 
+def _sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Render SVG with headless Edge and lint.")
     parser.add_argument("--svg", required=True, type=Path)
@@ -407,6 +417,12 @@ def main() -> int:
         args.svg, out_dir, manifest=manifest, scale_px=args.scale
     )
     report = lint_svg(args.svg, manifest, w_pt, h_pt, starter_mode=args.starter_mode)
+    report["svg_path"] = str(args.svg.resolve())
+    report["svg_sha256"] = _sha256_file(args.svg)
+    report["manifest_path"] = str(args.manifest.resolve())
+    report["manifest_sha256"] = _sha256_file(args.manifest)
+    report["tool_sha256"] = _sha256_file(Path(__file__).resolve())
+    report["generated_at"] = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     report["full_png"] = str(full_png)
     report["tiles"] = [str(t) for t in tiles]
 

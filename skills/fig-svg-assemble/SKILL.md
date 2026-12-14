@@ -3,9 +3,10 @@ name: fig-svg-assemble
 description: >-
   Assemble publication-ready, Illustrator-compatible scientific mechanism SVGs by combining
   Gemini 4 scientific blueprints (layout_manifest.json), Nano Banana 2 gridded reference drafts,
-  canonical master cell SVGs (via fig-bio-vectorize), and IDE Agent Code Assembly Agent code assembly
-  with Gate 0 missing-asset/code-primitive approval, Gate 1 1:1 tight-body cell scale bar preview,
-  headless Edge 2x-tile visual self-checking, and Gemini 4 final scientific audit.
+  canonical master cell SVGs (via fig-bio-vectorize), and Codex CLI / BioFig Studio code assembly
+  (default gpt-6.2-sol; --arch gpt-6.3-astra; IDE Agent fallback) with Gate 0 missing-asset/code-primitive
+  approval, Gate 1 1:1 tight-body cell scale bar preview, headless Edge 2x-tile visual self-checking,
+  and cross-family Step 6 scientific audit (Codex fig-audit fast gate + Gemini 4 Mode C final sign-off).
   Triggers: "SVG拼装", "矢量拼装", "机制图拼装", "M4拼装", "fig-svg-assemble",
   "IDE Agent拼装", "svg assemble".
   Not for statistical plots (use nature-figure) or bitmap-to-vector tracing of single cells
@@ -14,7 +15,7 @@ description: >-
 
 # fig-svg-assemble — 机制图蓝图装配与多模态自检流水线
 
-> 本技能负责把**上游科学蓝图 + 定型草图 + 标准化母版细胞/解剖 SVG**，严格经过 **Gate 0 全项审批** 与 **Gate 1 1:1 比例尺预审** 后，再交 **IDE Agent（Code Assembly Agent）写装配脚本 + 2× 局部切片闭环自检** 拼装成可直接进 Adobe Illustrator 2024 精修的矢量总图，最后交回 **Gemini 4（`fig-design-workflow` 模式 C）** 做科学终审。
+> 本技能负责把**上游科学蓝图 + 定型草图 + 标准化母版细胞/解剖 SVG**，严格经过 **Gate 0 全项审批** 与 **Gate 1 1:1 比例尺预审** 后，默认交 **Codex CLI（`codex_fig_dispatch.py handoff`，`gpt-6.2-sol` 2 轮止损 + BioFig Studio 交接；复杂骨架可 `--arch` 升 `gpt-6.3-astra`；保留 IDE Agent 备选）** 拼装成可直接进 Adobe Illustrator 2024 精修的矢量总图，再经 **Step 6 跨家族科学+视觉终审（默认 `codex_fig_dispatch.py audit` 前置快检，`--arch` 骨架或投稿定稿前由 Gemini 4 模式 C 跨家族终审）**。
 
 ---
 
@@ -26,8 +27,8 @@ description: >-
 | **2. 草图定型与坐标网** | **Nano Banana 2** + `make_draft_grid.py` | 定型草图 + `draft_grid.png` | 宏观构图满意后跑 `make_draft_grid.py` 叠 `50 pt` 坐标网 |
 | **3. Gate 0 全项审批（硬停手）** | **协调者汇报 → 用户拍板** | 缺失元素表 + 代码直绘清单 | **严禁绕过用户擅自用代码造缺失解剖件或重复单态硬拼**：必须暂停拼装，列出全部缺失元素/多变体需求（走 Nano Banana 2 → `fig-bio-vectorize` 入库），**并把所有计划代码直绘的原始元素（血管管壁、箭头、虚线框、刹车闸门、简单分子符号、间质底块）一并报用户审批** |
 | **4. Gate 1 比例尺预审（硬停手）** | `make_scale_bar.py` → **用户拍板** | `scale_bar_preview.png` | 按真实胞体紧致宽（`tight_body`）1:1 并排渲染全部拟用母版（参考基准：巨噬 `28–30 pt` vs 肿瘤 `25–27 pt` ≈ `1.1:1`，单核 `16–17 pt`，T/B `11–12 pt`），交用户 5 秒确认比例后方准开工 |
-| **5. 拼装与 2× 自检闭环** | **IDE Agent（Code Assembly Agent）** 或 **交互工作台 + Route A** | `assemble_<fig>.py` + `<fig>_m4.svg`（或 `tweaker.html` + `build_vessel_routeA.py`） | M4 用 `place_dense_*` 排布紧凑团块，迭代 2–3 轮达 **85%–90%** 停手（见 [agent-assembly-protocol.md](./references/agent-assembly-protocol.md)）；需人机精修时走「离线工作台 ↔ `layout_overrides_rN.json` ↔ Route A 曲线血管」闭环（见 [tweaker-routeA-delivery.md](./references/tweaker-routeA-delivery.md)） |
-| **6. 科学终审、AI 实测与离线交付** | **Gemini 4**（模式 C）+ `verify_illustrator_import.py` | 终审报告 + `.ai` 实测 + `final_export/` | Gemini 4 核查因果/定位/密度/比例/实虚线/术语，跑通 Illustrator 2024 导入导出；定稿打包 `final_export/`（含 `.ai`/`.svg`/最终 JSON/同步态工作台/零 CDN 纯 JS ZIP `交付总览.html`）并跑 `node --check` 与无头 Edge 截屏目检 |
+| **5. 拼装与 2 轮自检闭环** | **Codex CLI（默认 `gpt-6.2-sol`；`--arch` 升 `gpt-6.3-astra`）** + **BioFig Studio**（IDE Agent 备选） | `build_<fig>.py` + `<fig>.svg` + `.biofig/handoff_reply.json` | 经 `codex_fig_dispatch.py handoff` 施工（写半径锁在 `<fig_dir>`），跑 `render_and_lint.py` 最多自检 **2 轮**达 **85%–90%** 停手；人机精修走「BioFig Studio ↔ `biofig_handoff.py` ↔ `layout_overrides_rN.json` ↔ Route A 曲线血管」闭环（见 [tweaker-routeA-delivery.md](./references/tweaker-routeA-delivery.md)） |
+| **6. 跨家族终审、AI 实测与离线交付** | **Codex `fig-audit`（前置快检）** + **Gemini 4（模式 C，终版/`--arch` 必走）** + `verify_illustrator_import.py` | 终审报告 + `.ai` 实测 + `final_export/` | 先跑 `codex_fig_dispatch.py audit`（`gpt-6.3-astra` 只读 5 图快检并强校验 `lint_report.json` 哈希防过期）；若该图用 `--arch` 构建骨架或进入最终投稿定稿前，改由 Gemini 4 模式 C 跨家族终审；通过后跑 Illustrator 2024 导入导出与 `final_export/` 打包 |
 
 ---
 
@@ -38,12 +39,12 @@ description: >-
 3. **顶刊紧凑组织切片密度 + 多变体循环**：肿瘤集落、B 细胞滤泡、T 细胞区严禁“稀疏摆样子”（如单圈 10 颗 B 细胞或稀疏方格）；必须调用 `place_dense_tumour_mass`（25–35 颗紧凑咬合）、`place_dense_follicle`（20–26 颗双层交错）与 `place_dense_zone`（16–22 颗），并在肿瘤细胞与穿壁单核等密集/多点位元件上轮换多套形态母版。
 4. **严禁手抄细胞路径 XML & 禁止漂浮内皮**：所有母版细胞一律经 `place_master_cell()` 加载（自动加实例前缀与等宽描边锁 `CV=0.0%`）；扁平血管一律经 `draw_natrev_y_vessel()` 紧贴放置 `09_endothelial` / `09_hev_endothelial`。
 5. **期刊箭头、四级字体与 Illustrator 安全子集**：默认使用 `add_arrow(..., head_style="notched")`（纤细 `1.0 pt` `#52606D` 柔灰微弧燕尾箭）与 `TYPOGRAPHY_PRESETS` 四级字号（`Helvetica Neue, Helvetica, Arial, sans-serif`，双栏印刷底线 `≥ 5.9 pt`）；输出零 `<!DOCTYPE`、`<clipPath`、`<style`、`<image`。
-6. **止损停手边界（不拿 M4 做 `< 2 pt` 微调）**：一旦 `render_and_lint.py` 返回 `Status: PASS` 且目检达 85%–90% 完成度，立即停手交回 Gemini 4 终审与 Illustrator 收尾。
+6. **止损停手边界（不做 `< 2 pt` 末段微调）**：Step 5 工人最多迭代 **2 轮**，一旦 `render_and_lint.py` 返回 `Status: PASS` 且目检达 85%–90% 完成度，立即停手进入 Step 6 跨家族终审与 Illustrator 收尾。
 7. **Route A 腔内净空比、可操作血管与跨面板软开关**：血管腔内细胞尺寸须按扣除管壁与内皮厚后的真实净腔宽校准，严禁细胞重叠压壁；工作台血管必须维持可操作矢量并按轮次留档 `layout_overrides_rN.json`；跨面板衔接件（如 Demo Panel→B 汇总箭头）以配置布尔开关软隐藏，留待合图一键恢复（详见 [references/tweaker-routeA-delivery.md](./references/tweaker-routeA-delivery.md)）。
 
 ---
 
-## 三、 9 个通用 CLI 脚本与模板（统一用 `python`）
+## 三、 10 个通用 CLI 脚本与模板（统一用 `python`）
 
 | 脚本 | 用途 | 关键参数 |
 |---|---|---|
@@ -56,6 +57,7 @@ description: >-
 | [scripts/build_workbench.py](./scripts/build_workbench.py) | 通用双模交互微调工作台打包器（支持任意画布/图层/34 种母版细胞抽屉/多选对齐/科研质检/深浅主题切换） | `--svg <svg> --config <cfg.json> --output <out.html> [--master-dir <dir>] [--fixed-file layout_overrides_working.json]` |
 | [scripts/workbench_server.py](./scripts/workbench_server.py) | 本地 HTTP 备用直连服务（若走零端口桌面体验，优先使用 `<agent_hub>\apps\bio-fig-studio\biofig_studio.py` 原生 `pywebview` 总台小软件） | `--dir <work_dir> --svg <svg> --config <cfg.json> --fixed-file <file.json> [--rebuild-script <py>]` |
 | [scripts/biofig_handoff.py](./scripts/biofig_handoff.py) | BioFig Studio 0-Token 人机交接 CLI（读摘要 / 写批注回执 / 无黑框打开指定图） | `read <fig_dir>` / `reply <fig_dir> --uid <uid> --status done\|rejected [--reason ...] [--changed id1,id2]` / `open <fig_dir>` |
+| [scripts/codex_fig_dispatch.py](./scripts/codex_fig_dispatch.py) | **Orchestrator → Codex CLI 配图工人调度器**（经同目录 `scripts/codex_worker.py`） | `handoff <fig_dir> [--task ...] [--arch]`（默认 `gpt-6.2-sol`/`medium`/`workspace-write`，写权限锁死 `<fig_dir>`，2 轮止损；复杂骨架加 `--arch` 升 `gpt-6.3-astra` 并写 `.biofig/arch_marker.json`）<br>`audit <fig_dir> [--svg <svg>] [--effort high\|xhigh] [--allow-same-family]`（`gpt-6.3-astra`/`read-only` + `-i` 5 图快检，自动校验 `lint_report.json` 哈希防过期，遇 `--arch` 默认拦截改走 Gemini 4 模式 C 跨家族终审） |
 
 ---
 
